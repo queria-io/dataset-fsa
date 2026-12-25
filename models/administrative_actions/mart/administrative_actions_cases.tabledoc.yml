@@ -63,6 +63,7 @@ columns:
     description:
       ja: 2016 年 1 月以降に事例集に登録されたか更新された行にある
       en: Present in rows registered or updated in the collection of cases from January 2016
+    entity: legal_entity
   - name: is_individual
     title:
       ja: 個人とみられるか
