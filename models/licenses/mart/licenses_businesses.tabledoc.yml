@@ -1,13 +1,24 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 金融の免許・許可・登録等を受けている業者
-description: |-
-  銀行・保険会社・金融商品取引業者・貸金業者・資金移動業者・暗号資産交換業者など、金融庁が公表する一覧に載っている業者です。1 行が 1 つの一覧の 1 業者で、複数の免許や登録を持つ業者は一覧ごとに行があります。
+title:
+  ja: 金融の免許・許可・登録等を受けている業者
+  en: Businesses with financial licenses, permissions, registrations and others
+description:
+  ja: |-
+    銀行・保険会社・金融商品取引業者・貸金業者・資金移動業者・暗号資産交換業者など、金融庁が公表する一覧に載っている業者です。1 行が 1 つの一覧の 1 業者で、複数の免許や登録を持つ業者は一覧ごとに行があります。
 
-  - 公表されている最新の一覧だけを持ち、登録がなくなった業者は残りません
-  - 一覧がいつの時点のものかは as_of にあります。一覧ごとに違い、数年前のままのものもあります
-  - 貸金業者は財務局長の登録を受けた業者だけです。都道府県知事の登録を受けた業者は載っていません
-  - 郵便局銀行代理業者と外国監査法人等の一覧は入れていません
-  - 個人とみられる行（is_individual が true）の名前・郵便番号・所在地・電話番号は NULL です。一覧に個人と書かれている行と、法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています
+    - 公表されている最新の一覧だけを持ち、登録がなくなった業者は残りません
+    - 一覧がいつの時点のものかは as_of にあります。一覧ごとに違い、数年前のままのものもあります
+    - 貸金業者は財務局長の登録を受けた業者だけです。都道府県知事の登録を受けた業者は載っていません
+    - 郵便局銀行代理業者と外国監査法人等の一覧は入れていません
+    - 個人とみられる行（is_individual が true）の名前・郵便番号・所在地・電話番号は NULL です。一覧に個人と書かれている行と、法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています
+  en: |-
+    Businesses on the lists published by the Financial Services Agency, including banks, insurance companies, Financial Instruments Business Operators, money lenders, funds transfer service providers and crypto-asset exchange service providers. One row is one business on one list. A business with multiple licenses or registrations has a row for each list.
+
+    - Only the latest published lists are held. Businesses that are no longer registered do not remain
+    - The date each list refers to is in as_of. It differs by list, and some lists are still several years old
+    - Money lenders include only those registered by the Director-General of a Local Finance Bureau. Those registered by a prefectural governor are not listed
+    - The lists of postal bank agency service providers and of foreign audit firms, etc. are not included
+    - The name, postal code, address and telephone number are NULL in rows that appear to be individuals (is_individual is true). A row is treated as an individual if the list states that it is an individual, or if it has no Corporate Number and its name contains no word indicating a company or organization, no katakana and no alphanumeric characters
 topics:
   - 金融機関
   - 登録業者
@@ -20,44 +31,92 @@ sources:
   - licensed-businesses
 columns:
   - name: list_name
-    title: 一覧の名前
-    description: 銀行、金融商品取引業者、貸金業者(財務局長登録) など
+    title:
+      ja: 一覧の名前
+      en: Name of the list
+    description:
+      ja: 銀行、金融商品取引業者、貸金業者(財務局長登録) など
+      en: Banks (銀行), Financial Instruments Business Operators (金融商品取引業者), money lenders registered by a Local Finance Bureau (貸金業者(財務局長登録)) and others
     dimension: categorical
   - name: supervising_authority
-    title: 所管
-    description: 金融庁か、財務局などの名前。一覧に所管の列が無いときは NULL
+    title:
+      ja: 所管
+      en: Supervising authority
+    description:
+      ja: 金融庁か、財務局などの名前。一覧に所管の列が無いときは NULL
+      en: Name of the Financial Services Agency (金融庁), a Local Finance Bureau or other authority. NULL if the list has no supervising authority column
     dimension: categorical
   - name: institution_type
-    title: 業態
-    description: 都市銀行、地方銀行 など。一覧に業態の列が無いときは NULL
+    title:
+      ja: 業態
+      en: Institution type
+    description:
+      ja: 都市銀行、地方銀行 など。一覧に業態の列が無いときは NULL
+      en: City banks (都市銀行), regional banks (地方銀行) and others. NULL if the list has no institution type column
     dimension: categorical
   - name: registration_number
-    title: 登録番号・許可番号など
-    description: 番号の無い免許や届出では NULL
+    title:
+      ja: 登録番号・許可番号など
+      en: Registration number, permission number or similar
+    description:
+      ja: 番号の無い免許や届出では NULL
+      en: NULL for licenses and notifications that have no number
   - name: registration_date
-    title: 登録・許可などの日
+    title:
+      ja: 登録・許可などの日
+      en: Date of registration, permission or similar
   - name: name
-    title: 業者の名前
+    title:
+      ja: 業者の名前
+      en: Name of the business
   - name: legal_entity_number
-    title: 法人番号
-    description: 番号の無い外国の法人などと、複数の会社が 1 行にまとまっている行は NULL
+    title:
+      ja: 法人番号
+      en: Corporate Number
+    description:
+      ja: 番号の無い外国の法人などと、複数の会社が 1 行にまとまっている行は NULL
+      en: NULL for foreign corporations and others without a number, and for rows that combine multiple companies
   - name: is_individual
-    title: 個人とみられるか
+    title:
+      ja: 個人とみられるか
+      en: Whether the row appears to be an individual
   - name: postal_code
-    title: 郵便番号
+    title:
+      ja: 郵便番号
+      en: Postal code
   - name: address
-    title: 所在地
-    description: 本店などの所在地。外国銀行支店は、日本の支店の所在地
+    title:
+      ja: 所在地
+      en: Address
+    description:
+      ja: 本店などの所在地。外国銀行支店は、日本の支店の所在地
+      en: Address of the head office or similar. For foreign bank branches, the address of the branch in Japan
   - name: telephone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Telephone number
   - name: affiliated_institutions
-    title: 所属する金融機関など
-    description: 代理業者や仲介業者が委託を受けている銀行・証券会社など。複数は空白で区切られている
+    title:
+      ja: 所属する金融機関など
+      en: Affiliated financial institutions and others
+    description:
+      ja: 代理業者や仲介業者が委託を受けている銀行・証券会社など。複数は空白で区切られている
+      en: Banks, securities companies and others that have entrusted business to the agent or intermediary. Multiple entries are separated by spaces
   - name: remarks
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: as_of
-    title: 一覧の時点
-    description: 掲載ページに書かれた、一覧がいつの時点のものか
+    title:
+      ja: 一覧の時点
+      en: Reference date of the list
+    description:
+      ja: 掲載ページに書かれた、一覧がいつの時点のものか
+      en: The date the list refers to, as written on the publication page
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出した Excel の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出した Excel の URL
+      en: URL of the Excel file this row was taken from
