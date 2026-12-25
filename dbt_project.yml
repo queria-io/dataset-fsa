@@ -1,0 +1,30 @@
+name: "fsa"
+version: "1.0.0"
+
+profile: "fsa"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  fsa:
+    +database: fsa
+    +materialized: table
+    licenses:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    administrative_actions:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

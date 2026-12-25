@@ -1,0 +1,54 @@
+import datetime
+
+import pytest
+
+from pipelines import fsa
+
+HEADER = ["所管", "登録番号", "登録年月日", "貸金業者名", "法人番号", "郵便番号", "本店等所在地", "代表等電話番号"]
+NUMBER = "6000012010023"
+
+
+def business(authority: str, name: str, number: str) -> list[str]:
+    return [authority, "第1号", "2007-09-30", name, number, "1008967", "東京都千代田区霞が関3-2-1", "03-0000-0000"]
+
+
+def test_text():
+    assert [fsa.text(cell) for cell in (6000012010023.0, datetime.date(2026, 11, 30), "金融庁\n（本庁）")] == [NUMBER, "2026-11-30", "金融庁 (本庁)"]
+
+
+def test_label_drops_english():
+    assert [fsa.label(cell) for cell in ("登録番号\nRegistration number", "法人番号\nJCN", "日本STO協会", "PTS業務")] == ["登録番号", "法人番号", "日本STO協会", "PTS業務"]
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [("金融 太郎", True), ("金融太郎(タロウ投資)", True), ("タロウ(庁野太郎)", True), ("霞が関信用組合", False), ("カスミガセキ", False), ("Kasumi LLC", False)],
+)
+def test_is_person(name, expected):
+    assert fsa.is_person(name.replace("金融", "庁野")) is expected
+
+
+def test_license_lists():
+    page = '<li><a href="/menkyo/a.xlsx">銀行</a>（令和８年10月13日現在）</li><li><a href="/menkyo/b.xlsx">外国監査法人等</a></li><li><a href="c.pdf">銀行</a></li>'
+    assert list(fsa.license_lists(page)) == [("銀行", "https://www.fsa.go.jp/menkyo/a.xlsx", "令和8年10月13日")]
+
+
+def test_licenses_carry_authority_and_hide_individuals():
+    sheet = [["貸金業者", *[""] * 7], HEADER, business("関東財務局【計2者】", "株式会社A", NUMBER), business("", "庁野太郎", "-"), business("【業者数:2】", "B組合", "")]
+    rows = list(fsa.licenses(sheet))
+    assert [(row["所管"], row["業者名"], row["法人番号"], row["所在地"] != "") for row in rows] == [
+        ("関東財務局", "株式会社A", NUMBER, True), ("関東財務局", "", "", False), ("関東財務局", "B組合", "", True),
+    ]  # fmt: skip
+
+
+def test_licenses_without_header_stop():
+    with pytest.raises(ValueError, match="見出し"):
+        list(fsa.licenses([["名簿", "番号"], ["A", "1"]]))
+
+
+def test_actions():
+    header = [[*fsa.ACTION_COLUMNS[:-1], ""], [*[""] * 11, "主たる契機"]]
+    row = ["令和8年度", "2026-04-01", "未", "その他", "貸金業者", "株式会社A", NUMBER, "貸金業法", "業務停止命令", "業務停止", "法令違反", "取立"]
+    assert [value["主たる契機"] for value in fsa.actions([*header, row, ["(注1)", *[""] * 11]])] == ["取立"]
+    with pytest.raises(ValueError, match="見出し"):
+        list(fsa.actions([header[0][::-1], header[0], header[1][::-1]]))

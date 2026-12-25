@@ -1,0 +1,63 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 金融の免許・許可・登録等を受けている業者
+description: |-
+  銀行・保険会社・金融商品取引業者・貸金業者・資金移動業者・暗号資産交換業者など、金融庁が公表する一覧に載っている業者です。1 行が 1 つの一覧の 1 業者で、複数の免許や登録を持つ業者は一覧ごとに行があります。
+
+  - 公表されている最新の一覧だけを持ち、登録がなくなった業者は残りません
+  - 一覧がいつの時点のものかは as_of にあります。一覧ごとに違い、数年前のままのものもあります
+  - 貸金業者は財務局長の登録を受けた業者だけです。都道府県知事の登録を受けた業者は載っていません
+  - 郵便局銀行代理業者と外国監査法人等の一覧は入れていません
+  - 個人とみられる行（is_individual が true）の名前・郵便番号・所在地・電話番号は NULL です。一覧に個人と書かれている行と、法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています
+topics:
+  - 金融機関
+  - 登録業者
+  - 金融商品取引業者
+  - 貸金業者
+  - 資金移動業者
+  - 暗号資産交換業者
+  - 前払式支払手段
+sources:
+  - licensed-businesses
+columns:
+  - name: list_name
+    title: 一覧の名前
+    description: 銀行、金融商品取引業者、貸金業者(財務局長登録) など
+    dimension: categorical
+  - name: supervising_authority
+    title: 所管
+    description: 金融庁か、財務局などの名前。一覧に所管の列が無いときは NULL
+    dimension: categorical
+  - name: institution_type
+    title: 業態
+    description: 都市銀行、地方銀行 など。一覧に業態の列が無いときは NULL
+    dimension: categorical
+  - name: registration_number
+    title: 登録番号・許可番号など
+    description: 番号の無い免許や届出では NULL
+  - name: registration_date
+    title: 登録・許可などの日
+  - name: name
+    title: 業者の名前
+  - name: legal_entity_number
+    title: 法人番号
+    description: 番号の無い外国の法人などと、複数の会社が 1 行にまとまっている行は NULL
+  - name: is_individual
+    title: 個人とみられるか
+  - name: postal_code
+    title: 郵便番号
+  - name: address
+    title: 所在地
+    description: 本店などの所在地。外国銀行支店は、日本の支店の所在地
+  - name: telephone
+    title: 電話番号
+  - name: affiliated_institutions
+    title: 所属する金融機関など
+    description: 代理業者や仲介業者が委託を受けている銀行・証券会社など。複数は空白で区切られている
+  - name: remarks
+    title: 備考
+  - name: as_of
+    title: 一覧の時点
+    description: 掲載ページに書かれた、一覧がいつの時点のものか
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した Excel の URL

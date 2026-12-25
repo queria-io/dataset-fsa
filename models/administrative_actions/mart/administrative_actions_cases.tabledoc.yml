@@ -1,0 +1,56 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 金融機関への行政処分の事例
+description: |-
+  金融庁と財務局などが公表した、金融機関や金融の業者への行政処分（業務改善命令・業務停止命令・登録取消しなど）の事例です。1 行が事例集の 1 行で、2002 年 4 月から収録しています。
+
+  - 1 つの命令書が複数の行に分かれていることがあり、すべての列が同じ行もあります。件数を数えるときは注意してください
+  - 事例集は後からまとめて更新されるので、直近の処分は載っていないことがあります
+  - 個人とみられる行（is_individual が true）の名前は NULL です。法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています。適格機関投資家等特例業務届出者は、カタカナの名前も個人とみなします。漢字だけの会社名が個人とみなされることもあります
+topics:
+  - 行政処分
+  - 業務改善命令
+  - 業務停止命令
+  - 登録取消し
+  - 金融機関
+  - コンプライアンス
+sources:
+  - administrative-actions
+columns:
+  - name: fiscal_year
+    title: 年度
+  - name: announced_date
+    title: 公表日
+  - name: sector
+    title: 業態（大分類）
+    description: 金融商品取引業者等、預金取扱金融機関、保険会社、その他 のどれか
+    dimension: categorical
+  - name: business_type
+    title: 業態
+    description: 第一種金融商品取引業者、地域銀行等、貸金業者 など
+    dimension: categorical
+  - name: name
+    title: 金融機関等の名前
+    description: 個人とみられる行は NULL
+  - name: legal_entity_number
+    title: 法人番号
+    description: 2016 年 1 月以降に事例集に登録されたか更新された行にある
+  - name: is_individual
+    title: 個人とみられるか
+  - name: governing_law
+    title: 根拠法令
+    dimension: categorical
+  - name: action_type
+    title: 処分の種類
+    dimension: categorical
+  - name: action_detail
+    title: 処分の内容
+  - name: main_cause
+    title: 主たる処分原因
+  - name: main_trigger
+    title: 主たる契機
+  - name: is_lifted
+    title: 処分が解除されたか
+    description: 事例集の「解除の有無」が 済 なら true、未 なら false。登録取消しや業務廃止命令など、空欄の行は NULL
+  - name: source_url
+    title: 出典の URL
+    description: この行を取り出した Excel の URL
