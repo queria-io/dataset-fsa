@@ -1,0 +1,26 @@
+name: Apply
+
+on:
+  push:
+    branches: [main]
+  # 一覧は月に 1 回ほど、ファイルごとに別の日に更新される。毎週月曜の 10 時 47 分 (JST) に取り直す
+  schedule:
+    - cron: "47 1 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # Queria への書き込みは GitHub Actions の OIDC で 1 時間のトークンを取って行う
+    permissions:
+      contents: read
+      id-token: write
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: fsa
+      timeout_minutes: 30
+    secrets:
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
