@@ -20,6 +20,20 @@ LIMIT 20
 - 業者の一覧は、公表されている最新のものだけです。いつの時点かは `as_of` 列にあります
 - 個人とみられる行の名前・所在地・電話番号は載せていません
 
+## 白書（white_papers）
+
+2021 年（令和3年版）からの金融庁の1年の PDF を収録しています。
+
+| テーブル | 内容 |
+| --- | --- |
+| `white_papers.documents` | 1 行が 1 つの PDF の URL。白書の名前・年版・題名・原本 |
+| `white_papers.pages` | 1 行が 1 ページの文字起こし |
+
+- PDF の原本をアセットとして保存しています（`asset_sha256`）。図表には金融庁以外の著作物が含まれることがあります
+- 文字の入っていないページは、国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で読んでいます（`transcription` が `ocr`）
+- 府省のサイトに PDF が載っている年版だけを収録しています。国立国会図書館のアーカイブに移った年版は含みません
+- 取り込みは dataset-shared の `white_papers.py` で行います。1 秒に 1 回の頻度で、新しい年版から取得します
+
 ## 出典と利用条件
 
 [行政処分事例集](https://www.fsa.go.jp/status/s_jirei/kouhyou.html)、[免許・許可・登録等を受けている業者一覧](https://www.fsa.go.jp/menkyo/menkyo.html)（金融庁）を加工して作成しています。金融庁のウェブサイトの[利用規約](https://www.fsa.go.jp/rules/index.html)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。

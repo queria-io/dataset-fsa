@@ -9,6 +9,8 @@ dependencies = [
     "duckdb>=1.5.6",
     "pyarrow>=21",
     "python-calamine>=0.4",
+    "pymupdf>=2.1",
+    "ndlocr-lite>=2.0.0",
 ]
 
 [dependency-groups]

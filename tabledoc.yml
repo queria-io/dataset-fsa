@@ -32,6 +32,9 @@ language: ja
 licenses:
   - JP-PDL-1.0
 sources:
+  - id: white_papers
+    title: 金融庁の1年
+    url: https://www.fsa.go.jp/common/paper/index.html
   - id: administrative-actions
     title: 行政処分事例集
     url: https://www.fsa.go.jp/status/s_jirei/kouhyou.html
@@ -48,6 +51,10 @@ spatial_coverage:
   - JP
 update_frequency: weekly
 schemas:
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: administrative_actions
     title:
       ja: 行政処分
