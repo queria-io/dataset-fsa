@@ -76,6 +76,7 @@ columns:
     description:
       ja: 番号の無い外国の法人などと、複数の会社が 1 行にまとまっている行は NULL
       en: NULL for foreign corporations and others without a number, and for rows that combine multiple companies
+    entity: legal_entity
   - name: is_individual
     title:
       ja: 個人とみられるか

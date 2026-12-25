@@ -47,6 +47,7 @@ columns:
     title:
       ja: 法人番号
       en: Corporate Number
+    entity: legal_entity
   - name: is_individual
     title:
       ja: 個人とみられるか
