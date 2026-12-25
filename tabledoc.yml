@@ -1,15 +1,27 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: fsa
-title: 金融庁（行政処分・登録業者）
-description: |-
-  金融庁が公表する、金融機関への行政処分の事例と、免許・許可・登録等を受けている業者の一覧です。毎週取り直します。
+title:
+  ja: 金融庁（行政処分・登録業者）
+  en: Financial Services Agency (administrative actions and registered businesses)
+description:
+  ja: |-
+    金融庁が公表する、金融機関への行政処分の事例と、免許・許可・登録等を受けている業者の一覧です。毎週取り直します。
 
-  - administrative_actions: 行政処分の事例（2002 年 4 月から）
-  - licenses: 免許・許可・登録等を受けている業者（公表されている最新の一覧）
+    - administrative_actions: 行政処分の事例（2002 年 4 月から）
+    - licenses: 免許・許可・登録等を受けている業者（公表されている最新の一覧）
 
-  個人の名前・所在地・電話番号は載せていません。
+    個人の名前・所在地・電話番号は載せていません。
 
-  出典：行政処分事例集、免許・許可・登録等を受けている業者一覧（金融庁、https://www.fsa.go.jp/）を加工して作成
+    出典：行政処分事例集、免許・許可・登録等を受けている業者一覧（金融庁、https://www.fsa.go.jp/）を加工して作成
+  en: |-
+    Cases of administrative actions against financial institutions and the list of businesses that hold a license, permission, registration or similar, as published by the Financial Services Agency. The data is retrieved again every week.
+
+    - administrative_actions: Cases of administrative actions (from April 2002)
+    - licenses: Businesses that hold a license, permission, registration or similar (the latest published lists)
+
+    Names, addresses and telephone numbers of individuals are not included.
+
+    Source: Created by processing the collection of administrative action cases and the List of Licensed (Registered) Financial Institutions (Financial Services Agency, https://www.fsa.go.jp/)
 topics:
   - 金融庁
   - 行政処分
@@ -37,6 +49,10 @@ spatial_coverage:
 update_frequency: weekly
 schemas:
   - name: administrative_actions
-    title: 行政処分
+    title:
+      ja: 行政処分
+      en: Administrative actions
   - name: licenses
-    title: 免許・許可・登録
+    title:
+      ja: 免許・許可・登録
+      en: Licenses, permissions and registrations

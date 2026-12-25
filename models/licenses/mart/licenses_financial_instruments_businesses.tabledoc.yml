@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 金融商品取引業者の業務の種別と加入協会
-description: |-
-  金融商品取引業者（証券会社・投資助言業者・投資運用業者など）が登録している業務の種別と、加入している協会です。1 行が 1 業者で、公表されている最新の一覧だけを持ちます。
+title:
+  ja: 金融商品取引業者の業務の種別と加入協会
+  en: Business types and association memberships of Financial Instruments Business Operators
+description:
+  ja: |-
+    金融商品取引業者（証券会社・投資助言業者・投資運用業者など）が登録している業務の種別と、加入している協会です。1 行が 1 業者で、公表されている最新の一覧だけを持ちます。
 
-  - 1 つの業者が複数の種別を登録していることがあり、種別ごとの数を足しても業者の数にはなりません
-  - 所在地と電話番号は businesses の、list_name が 金融商品取引業者 の行にあります
-  - 個人とみられる業者（is_individual が true）の名前は NULL です
+    - 1 つの業者が複数の種別を登録していることがあり、種別ごとの数を足しても業者の数にはなりません
+    - 所在地と電話番号は businesses の、list_name が 金融商品取引業者 の行にあります
+    - 個人とみられる業者（is_individual が true）の名前は NULL です
+  en: |-
+    Business types registered by Financial Instruments Business Operators (securities companies, investment advisers, investment managers and others) and the associations they belong to. One row is one business, and only the latest published list is held.
+
+    - One business may be registered for multiple types, so the sum of the counts by type does not equal the number of businesses
+    - The address and telephone number are in the rows of businesses whose list_name is 金融商品取引業者 (Financial Instruments Business Operators)
+    - The name is NULL for businesses that appear to be individuals (is_individual is true)
 primary_key:
   - registration_number
 topics:
@@ -18,56 +27,112 @@ sources:
   - licensed-businesses
 columns:
   - name: registration_number
-    title: 登録番号
+    title:
+      ja: 登録番号
+      en: Registration number
   - name: registration_date
-    title: 登録年月日
+    title:
+      ja: 登録年月日
+      en: Registration date
   - name: supervising_authority
-    title: 所管
+    title:
+      ja: 所管
+      en: Supervising authority
     dimension: categorical
   - name: name
-    title: 業者の名前
+    title:
+      ja: 業者の名前
+      en: Name of the business
   - name: legal_entity_number
-    title: 法人番号
+    title:
+      ja: 法人番号
+      en: Corporate Number
   - name: is_individual
-    title: 個人とみられるか
+    title:
+      ja: 個人とみられるか
+      en: Whether the row appears to be an individual
   - name: is_type_1
-    title: 第一種金融商品取引業
+    title:
+      ja: 第一種金融商品取引業
+      en: Type I Financial Instruments Business
   - name: is_type_2
-    title: 第二種金融商品取引業
+    title:
+      ja: 第二種金融商品取引業
+      en: Type II Financial Instruments Business
   - name: is_investment_advisory
-    title: 投資助言・代理業
+    title:
+      ja: 投資助言・代理業
+      en: Investment Advisory and Agency Business
   - name: is_investment_management
-    title: 投資運用業
+    title:
+      ja: 投資運用業
+      en: Investment Management Business
   - name: handles_securities
-    title: 有価証券関連業
+    title:
+      ja: 有価証券関連業
+      en: Securities-Related Business
   - name: handles_electronic_public_offerings
-    title: 電子募集取扱業務
+    title:
+      ja: 電子募集取扱業務
+      en: Electronic public offering service
   - name: operates_electronic_trading_platform
-    title: 電子取引基盤運営業務
+    title:
+      ja: 電子取引基盤運営業務
+      en: Electronic trading platform operation service
   - name: handles_tokenized_securities
-    title: 電子記録移転有価証券表示権利等取扱業務
+    title:
+      ja: 電子記録移転有価証券表示権利等取扱業務
+      en: Business handling electronically recorded transferable rights to be indicated on securities, etc.
   - name: operates_pts
-    title: PTS 業務
-    description: 私設取引システムの運営
+    title:
+      ja: PTS 業務
+      en: PTS operation
+    description:
+      ja: 私設取引システムの運営
+      en: Operation of a proprietary trading system
   - name: is_special_operator
-    title: 特別金融商品取引業者
+    title:
+      ja: 特別金融商品取引業者
+      en: Special Financial Instruments Business Operator
   - name: is_jsda_member
-    title: 日本証券業協会に加入
+    title:
+      ja: 日本証券業協会に加入
+      en: Member of the Japan Securities Dealers Association
   - name: is_ffaj_member
-    title: 金融先物取引業協会に加入
+    title:
+      ja: 金融先物取引業協会に加入
+      en: Member of The Financial Futures Association of Japan
   - name: is_type_2_association_member
-    title: 第二種金融商品取引業協会に加入
+    title:
+      ja: 第二種金融商品取引業協会に加入
+      en: Member of the Type II Financial Instruments Firms Association
   - name: is_investment_management_association_member
-    title: 資産運用業協会に加入
+    title:
+      ja: 資産運用業協会に加入
+      en: Member of the Investment Management Association of Japan
   - name: is_jvcea_member
-    title: 日本暗号資産等取引業協会に加入
+    title:
+      ja: 日本暗号資産等取引業協会に加入
+      en: Member of the Japan Virtual and Crypto assets Exchange Association
   - name: is_jsto_member
-    title: 日本 STO 協会に加入
+    title:
+      ja: 日本 STO 協会に加入
+      en: Member of the Japan Security Token Offering Association
   - name: conditions
-    title: 種別に付いた条件
-    description: 第一種(非上場仲介業のみ) のように、一覧の ○ に付いている条件。無ければ NULL
+    title:
+      ja: 種別に付いた条件
+      en: Conditions attached to a business type
+    description:
+      ja: 第一種(非上場仲介業のみ) のように、一覧の ○ に付いている条件。無ければ NULL
+      en: A condition attached to the ○ mark in the list, such as 第一種(非上場仲介業のみ) (Type I, unlisted securities intermediary business only). NULL if there is none
   - name: as_of
-    title: 一覧の時点
+    title:
+      ja: 一覧の時点
+      en: Reference date of the list
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出した Excel の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出した Excel の URL
+      en: URL of the Excel file this row was taken from

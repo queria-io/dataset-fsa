@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 金融機関への行政処分の事例
-description: |-
-  金融庁と財務局などが公表した、金融機関や金融の業者への行政処分（業務改善命令・業務停止命令・登録取消しなど）の事例です。1 行が事例集の 1 行で、2002 年 4 月から収録しています。
+title:
+  ja: 金融機関への行政処分の事例
+  en: Cases of administrative actions against financial institutions
+description:
+  ja: |-
+    金融庁と財務局などが公表した、金融機関や金融の業者への行政処分（業務改善命令・業務停止命令・登録取消しなど）の事例です。1 行が事例集の 1 行で、2002 年 4 月から収録しています。
 
-  - 1 つの命令書が複数の行に分かれていることがあり、すべての列が同じ行もあります。件数を数えるときは注意してください
-  - 事例集は後からまとめて更新されるので、直近の処分は載っていないことがあります
-  - 個人とみられる行（is_individual が true）の名前は NULL です。法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています。適格機関投資家等特例業務届出者は、カタカナの名前も個人とみなします。漢字だけの会社名が個人とみなされることもあります
+    - 1 つの命令書が複数の行に分かれていることがあり、すべての列が同じ行もあります。件数を数えるときは注意してください
+    - 事例集は後からまとめて更新されるので、直近の処分は載っていないことがあります
+    - 個人とみられる行（is_individual が true）の名前は NULL です。法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています。適格機関投資家等特例業務届出者は、カタカナの名前も個人とみなします。漢字だけの会社名が個人とみなされることもあります
+  en: |-
+    Cases of administrative actions (business improvement orders, business suspension orders, revocations of registration and others) taken by the Financial Services Agency, Local Finance Bureaus and others against financial institutions and financial businesses. One row is one row of the collection of cases, which is covered from April 2002.
+
+    - One order may be split into multiple rows, and some rows are identical in every column. Take care when you count cases
+    - The collection of cases is updated in batches after the fact, so the most recent actions may not be listed
+    - The name is NULL in rows that appear to be individuals (is_individual is true). A row is treated as an individual if it has no Corporate Number and its name contains no word indicating a company or organization, no katakana and no alphanumeric characters. For notifiers of specially permitted businesses for qualified institutional investors, katakana names are also treated as individuals. A company name written only in kanji may be treated as an individual
 topics:
   - 行政処分
   - 業務改善命令
@@ -17,40 +26,80 @@ sources:
   - administrative-actions
 columns:
   - name: fiscal_year
-    title: 年度
+    title:
+      ja: 年度
+      en: Fiscal year
   - name: announced_date
-    title: 公表日
+    title:
+      ja: 公表日
+      en: Announcement date
   - name: sector
-    title: 業態（大分類）
-    description: 金融商品取引業者等、預金取扱金融機関、保険会社、その他 のどれか
+    title:
+      ja: 業態（大分類）
+      en: Sector (major category)
+    description:
+      ja: 金融商品取引業者等、預金取扱金融機関、保険会社、その他 のどれか
+      en: One of Financial Instruments Business Operators, etc. (金融商品取引業者等), deposit-taking financial institutions (預金取扱金融機関), insurance companies (保険会社) or others (その他)
     dimension: categorical
   - name: business_type
-    title: 業態
-    description: 第一種金融商品取引業者、地域銀行等、貸金業者 など
+    title:
+      ja: 業態
+      en: Business type
+    description:
+      ja: 第一種金融商品取引業者、地域銀行等、貸金業者 など
+      en: Type I Financial Instruments Business Operators (第一種金融商品取引業者), regional banks, etc. (地域銀行等), money lenders (貸金業者) and others
     dimension: categorical
   - name: name
-    title: 金融機関等の名前
-    description: 個人とみられる行は NULL
+    title:
+      ja: 金融機関等の名前
+      en: Name of the financial institution or business
+    description:
+      ja: 個人とみられる行は NULL
+      en: NULL in rows that appear to be individuals
   - name: legal_entity_number
-    title: 法人番号
-    description: 2016 年 1 月以降に事例集に登録されたか更新された行にある
+    title:
+      ja: 法人番号
+      en: Corporate Number
+    description:
+      ja: 2016 年 1 月以降に事例集に登録されたか更新された行にある
+      en: Present in rows registered or updated in the collection of cases from January 2016
   - name: is_individual
-    title: 個人とみられるか
+    title:
+      ja: 個人とみられるか
+      en: Whether the row appears to be an individual
   - name: governing_law
-    title: 根拠法令
+    title:
+      ja: 根拠法令
+      en: Governing law
     dimension: categorical
   - name: action_type
-    title: 処分の種類
+    title:
+      ja: 処分の種類
+      en: Type of administrative action
     dimension: categorical
   - name: action_detail
-    title: 処分の内容
+    title:
+      ja: 処分の内容
+      en: Details of the administrative action
   - name: main_cause
-    title: 主たる処分原因
+    title:
+      ja: 主たる処分原因
+      en: Main cause of the action
   - name: main_trigger
-    title: 主たる契機
+    title:
+      ja: 主たる契機
+      en: Main trigger
   - name: is_lifted
-    title: 処分が解除されたか
-    description: 事例集の「解除の有無」が 済 なら true、未 なら false。登録取消しや業務廃止命令など、空欄の行は NULL
+    title:
+      ja: 処分が解除されたか
+      en: Whether the action has been lifted
+    description:
+      ja: 事例集の「解除の有無」が 済 なら true、未 なら false。登録取消しや業務廃止命令など、空欄の行は NULL
+      en: true if the 解除の有無 (lifted or not) field of the collection of cases is 済 (done), false if it is 未 (not yet). NULL in rows where it is blank, such as revocations of registration and business abolition orders
   - name: source_url
-    title: 出典の URL
-    description: この行を取り出した Excel の URL
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: この行を取り出した Excel の URL
+      en: URL of the Excel file this row was taken from
