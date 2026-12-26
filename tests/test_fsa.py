@@ -33,6 +33,11 @@ def test_license_lists():
     assert list(fsa.license_lists(page)) == [("銀行", "https://www.fsa.go.jp/menkyo/a.xlsx", "令和8年10月13日")]
 
 
+def test_license_lists_keep_links_close_together():
+    page = '<li><a href="/a.xlsx">銀行</a>（令和８年10月13日現在）</li><li><a href="/b.xlsx">信用金庫</a>（令和８年11月24日現在）</li>'
+    assert [(name, as_of) for name, _, as_of in fsa.license_lists(page)] == [("銀行", "令和8年10月13日"), ("信用金庫", "令和8年11月24日")]
+
+
 def test_licenses_carry_authority_and_hide_individuals():
     sheet = [["貸金業者", *[""] * 7], HEADER, business("関東財務局【計2者】", "株式会社A", NUMBER), business("", "庁野太郎", "-"), business("【業者数:2】", "B組合", "")]
     rows = list(fsa.licenses(sheet))

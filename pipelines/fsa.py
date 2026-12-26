@@ -124,7 +124,8 @@ def legal_entity_number(value: str) -> str:
 
 def license_lists(page: str) -> Iterator[tuple[str, str, str]]:
     """掲載ページから、一覧の名前・Excel の URL・いつ時点か、を読む。"""
-    for href, name, after in re.findall(r'<a\b[^>]*href="([^"]+\.xlsx)"[^>]*>(.*?)</a>(.{0,200})', page, re.DOTALL):
+    # 日付は先読みで読む。読み進めると、200 文字の中に始まる次のリンクを飛ばしてしまう
+    for href, name, after in re.findall(r'<a\b[^>]*href="([^"]+\.xlsx)"[^>]*>(.*?)</a>(?=(.{0,200}))', page, re.DOTALL):
         plain = text(html.unescape(re.sub(r"<[^>]+>", "", name)))
         as_of = re.match(r"\s*\(([^()]*?)現在", text(html.unescape(re.sub(r"<[^>]+>", "", after))))
         if plain not in SKIPPED_LISTS:
