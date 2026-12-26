@@ -10,6 +10,7 @@ description:
     - 一覧がいつの時点のものかは as_of にあります。一覧ごとに違い、数年前のままのものもあります
     - 貸金業者は財務局長の登録を受けた業者だけです。都道府県知事の登録を受けた業者は載っていません
     - 郵便局銀行代理業者と外国監査法人等の一覧は入れていません
+    - 少額短期保険業者、少額短期保険持株会社、認可特定保険業者、適格機関投資家等特例業者等、海外投資家等特例業者は、掲載ページから別のページに一覧があり、入っていません
     - 個人とみられる行（is_individual が true）の名前・郵便番号・所在地・電話番号は NULL です。一覧に個人と書かれている行と、法人番号が無く、名前に会社や団体を表す語もカタカナ・英数字も含まない行を個人とみなしています
   en: |-
     Businesses on the lists published by the Financial Services Agency, including banks, insurance companies, Financial Instruments Business Operators, money lenders, funds transfer service providers and crypto-asset exchange service providers. One row is one business on one list. A business with multiple licenses or registrations has a row for each list.
@@ -18,6 +19,7 @@ description:
     - The date each list refers to is in as_of. It differs by list, and some lists are still several years old
     - Money lenders include only those registered by the Director-General of a Local Finance Bureau. Those registered by a prefectural governor are not listed
     - The lists of postal bank agency service providers and of foreign audit firms, etc. are not included
+    - Small amount and short term insurers (少額短期保険業者), their holding companies, authorized specified insurers (認可特定保険業者), and the special business operators for qualified institutional investors (適格機関投資家等特例業者等) and for foreign investors (海外投資家等特例業者) are not included, because their lists are on separate pages
     - The name, postal code, address and telephone number are NULL in rows that appear to be individuals (is_individual is true). A row is treated as an individual if the list states that it is an individual, or if it has no Corporate Number and its name contains no word indicating a company or organization, no katakana and no alphanumeric characters
 topics:
   - 金融機関
