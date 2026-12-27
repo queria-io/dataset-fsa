@@ -23,11 +23,18 @@ description:
 
     Source: Created by processing the collection of administrative action cases and the List of Licensed (Registered) Financial Institutions (Financial Services Agency, https://www.fsa.go.jp/)
 topics:
-  - 金融庁
-  - 行政処分
-  - 金融機関
-  - 登録業者
-  - 法人番号
+  ja:
+    - 金融庁
+    - 行政処分
+    - 金融機関
+    - 登録業者
+    - 法人番号
+  en:
+    - Financial Services Agency
+    - administrative actions
+    - financial institutions
+    - registered businesses
+    - corporate number
 language: ja
 licenses:
   - JP-PDL-1.0
