@@ -37,3 +37,7 @@ LIMIT 20
 ## 出典と利用条件
 
 [行政処分事例集](https://www.fsa.go.jp/status/s_jirei/kouhyou.html)、[免許・許可・登録等を受けている業者一覧](https://www.fsa.go.jp/menkyo/menkyo.html)（金融庁）を加工して作成しています。金融庁のウェブサイトの[利用規約](https://www.fsa.go.jp/rules/index.html)は公共データ利用規約（第 1.0 版）です。使うときは出典と加工したことを書いてください。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
