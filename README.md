@@ -6,6 +6,7 @@
 | --- | --- |
 | `administrative_actions.cases` | 金融機関や金融の業者への行政処分の事例（2002 年 4 月から） |
 | `licenses.businesses` | 銀行・保険会社・貸金業者・資金移動業者など、50 あまりの一覧に載っている業者 |
+| `licenses.postal_bank_agents` | ゆうちょ銀行の代理業を営む簡易郵便局 |
 | `licenses.financial_instruments_businesses` | 金融商品取引業者が登録している業務の種別と、加入している協会 |
 
 ```sql
@@ -18,7 +19,8 @@ LIMIT 20
 ```
 
 - 業者の一覧は、公表されている最新のものだけです。いつの時点かは `as_of` 列にあります
-- 個人とみられる行の名前・所在地・電話番号は載せていません
+- 個人とみられる行の名前・所在地・電話番号は載せていません。`licenses.postal_bank_agents` の個人の行では、公表されている所在地が簡易郵便局のものなので、所在地は残し、名前と電話番号を載せていません
+- `licenses.postal_bank_agents` の法人の行にあるのは、郵便局ではなく法人の本店の所在地です
 
 ## 白書（white_papers）
 

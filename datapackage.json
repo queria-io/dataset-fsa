@@ -5,8 +5,8 @@
     "en": "Financial Services Agency (administrative actions and registered businesses)"
   },
   "description": {
-    "ja": "金融庁が公表する、金融機関への行政処分の事例と、免許・許可・登録等を受けている業者の一覧です。毎週取り直します。\n\n- administrative_actions: 行政処分の事例（2002 年 4 月から）\n- licenses: 免許・許可・登録等を受けている業者（公表されている最新の一覧）\n\n個人の名前・所在地・電話番号は載せていません。\n\n出典：行政処分事例集、免許・許可・登録等を受けている業者一覧（金融庁、https://www.fsa.go.jp/）を加工して作成",
-    "en": "Cases of administrative actions against financial institutions and the list of businesses that hold a license, permission, registration or similar, as published by the Financial Services Agency. The data is retrieved again every week.\n\n- administrative_actions: Cases of administrative actions (from April 2002)\n- licenses: Businesses that hold a license, permission, registration or similar (the latest published lists)\n\nNames, addresses and telephone numbers of individuals are not included.\n\nSource: Created by processing the collection of administrative action cases and the List of Licensed (Registered) Financial Institutions (Financial Services Agency, https://www.fsa.go.jp/)"
+    "ja": "金融庁が公表する、金融機関への行政処分の事例と、免許・許可・登録等を受けている業者の一覧です。毎週取り直します。\n\n- administrative_actions: 行政処分の事例（2002 年 4 月から）\n- licenses: 免許・許可・登録等を受けている業者（公表されている最新の一覧）\n\n個人の名前と電話番号は載せていません。個人の所在地は、簡易郵便局の所在地だけを載せています。\n\n出典：行政処分事例集、免許・許可・登録等を受けている業者一覧（金融庁、https://www.fsa.go.jp/）を加工して作成",
+    "en": "Cases of administrative actions against financial institutions and the list of businesses that hold a license, permission, registration or similar, as published by the Financial Services Agency. The data is retrieved again every week.\n\n- administrative_actions: Cases of administrative actions (from April 2002)\n- licenses: Businesses that hold a license, permission, registration or similar (the latest published lists)\n\nNames and telephone numbers of individuals are not included. The only addresses in rows for individuals are those of contracted post offices.\n\nSource: Created by processing the collection of administrative action cases and the List of Licensed (Registered) Financial Institutions (Financial Services Agency, https://www.fsa.go.jp/)"
   },
   "topics": {
     "ja": [

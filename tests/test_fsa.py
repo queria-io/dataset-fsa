@@ -46,6 +46,18 @@ def test_licenses_carry_authority_and_hide_individuals():
     ]  # fmt: skip
 
 
+def test_postal_bank_agents_hide_individuals():
+    rows = [
+        ["北海道財務局【計2者】", "-", "2007-10-01", "A", "庁野太郎", "-", "059-0000", "北海道A町1", "0146-00-0000", "個人", "株式会社ゆうちょ銀行"],
+        ["", "-", "-", "B 他1局", "B町", NUMBER, "088-0000", "北海道B町1", "0153-00-0000", "法人", "株式会社ゆうちょ銀行"],
+        ["(注)1. 説明", *[""] * 10],
+    ]
+    found = list(fsa.postal_bank_agents([["一覧", *[""] * 10], fsa.POSTAL_COLUMNS, *rows]))
+    assert [(row["所管"], row["郵便局名"], row["銀行代理業者名"], row["代表等電話番号"], row["本店等所在地"], row["法人番号"]) for row in found] == [
+        ("北海道財務局", "A", "", "", "北海道A町1", ""), ("北海道財務局", "B 他1局", "B町", "0153-00-0000", "北海道B町1", NUMBER),
+    ]  # fmt: skip
+
+
 def test_licenses_without_header_stop():
     with pytest.raises(ValueError, match="見出し"):
         list(fsa.licenses([["名簿", "番号"], ["A", "1"]]))
