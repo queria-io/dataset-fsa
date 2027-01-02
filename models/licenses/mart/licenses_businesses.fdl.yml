@@ -14,7 +14,7 @@ description:
 
     - 貸金業者は財務局長の登録を受けた業者だけです。都道府県知事の登録を受けた業者は載っていません
 
-    - 郵便局銀行代理業者と外国監査法人等の一覧は入れていません
+    - 外国監査法人等の一覧は入れていません。郵便局銀行代理業者は postal_bank_agents にあります
 
     - 少額短期保険業者、少額短期保険持株会社、認可特定保険業者、適格機関投資家等特例業者等、海外投資家等特例業者は、掲載ページから別のページに一覧があり、入っていません
 
@@ -35,8 +35,8 @@ description:
     - Money lenders include only those registered by the Director-General of a Local
     Finance Bureau. Those registered by a prefectural governor are not listed
 
-    - The lists of postal bank agency service providers and of foreign audit firms,
-    etc. are not included
+    - The list of foreign audit firms, etc. is not included. Postal bank agency service
+    providers are in postal_bank_agents
 
     - Small amount and short term insurers (少額短期保険業者), their holding companies, authorized
     specified insurers (認可特定保険業者), and the special business operators for qualified

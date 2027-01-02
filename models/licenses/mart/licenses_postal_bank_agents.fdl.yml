@@ -1,0 +1,126 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: licenses.postal_bank_agents
+title:
+  ja: 銀行代理業を営む簡易郵便局
+  en: Contracted post offices that act as bank agents
+description:
+  ja: |-
+    ゆうちょ銀行の代理業を営む簡易郵便局の一覧です。1 行が 1 人の代理業者で、多くは 1 つの郵便局です。
+
+    - 個人が営む局は郵便局の所在地、市町村や農業協同組合などの法人が営む局は法人の本店の所在地だけが公表されています
+    - 代理業者が個人の行では、名前と電話番号を NULL にしています
+    - 日本郵便が直営する郵便局と、ゆうちょ銀行の店舗は載っていません
+  en: |-
+    Contracted post offices (簡易郵便局) that act as bank agents of Japan Post Bank. One row is one agent, which in most cases runs one post office.
+
+    - For offices run by individuals the source gives the address of the post office. For offices run by corporations such as municipalities and agricultural cooperatives it gives only the head office address of the corporation
+    - The name and telephone number are NULL for agents who are individuals
+    - Post offices directly run by Japan Post and the branches of Japan Post Bank are not included
+topics:
+- 郵便局
+- 簡易郵便局
+- 銀行代理業
+- ゆうちょ銀行
+sources:
+- licensed-businesses
+columns:
+- name: post_office_name
+  title:
+    ja: 郵便局名
+    en: Post office name
+  description:
+    ja: "「簡易郵便局」を除いた名前。1 つの法人が複数の局を営むときは「他1局」のように書かれている"
+    en: "Name without 簡易郵便局. When one corporation runs several offices, it is written as 他1局 (and 1 other office)"
+- name: supervising_authority
+  title:
+    ja: 所管
+    en: Supervising authority
+  description:
+    ja: "財務局などの名前"
+    en: "Name of the Local Finance Bureau or other authority"
+- name: registration_number
+  title:
+    ja: 許可番号
+    en: Permission number
+  description:
+    ja: "郵政民営化のときに許可を受けたものとみなされた業者と、許可の要らない農業協同組合などでは NULL"
+    en: "NULL for agents deemed to have permission at the time of postal privatization, and for agricultural cooperatives and others that need no permission"
+- name: registration_date
+  title:
+    ja: 許可年月日
+    en: Date of permission
+  description:
+    ja: "許可の要らない農業協同組合などでは NULL"
+    en: "NULL for agricultural cooperatives and others that need no permission"
+- name: is_individual
+  title:
+    ja: 個人か
+    en: Whether the agent is an individual
+- name: agent_name
+  title:
+    ja: 代理業者の名前
+    en: Name of the agent
+  description:
+    ja: "個人では NULL"
+    en: "NULL for individuals"
+- name: legal_entity_number
+  title:
+    ja: 法人番号
+    en: Corporate Number
+  description:
+    ja: "個人では NULL"
+    en: "NULL for individuals"
+  entity: jp.legal_entity
+- name: telephone
+  title:
+    ja: 電話番号
+    en: Telephone number
+  description:
+    ja: "法人の代表電話。個人では NULL"
+    en: "Main number of the corporation. NULL for individuals"
+- name: post_office_postal_code
+  title:
+    ja: 郵便局の郵便番号
+    en: Postal code of the post office
+  description:
+    ja: "法人が営む局では NULL"
+    en: "NULL for offices run by corporations"
+- name: post_office_address
+  title:
+    ja: 郵便局の所在地
+    en: Address of the post office
+  description:
+    ja: "法人が営む局では NULL"
+    en: "NULL for offices run by corporations"
+- name: agent_postal_code
+  title:
+    ja: 法人の郵便番号
+    en: Postal code of the corporation
+  description:
+    ja: "個人では NULL"
+    en: "NULL for individuals"
+- name: agent_address
+  title:
+    ja: 法人の本店の所在地
+    en: Head office address of the corporation
+  description:
+    ja: "郵便局の所在地とは違う。個人では NULL"
+    en: "Not the address of the post office. NULL for individuals"
+- name: affiliated_institutions
+  title:
+    ja: 所属する銀行
+    en: Affiliated bank
+- name: as_of
+  title:
+    ja: 一覧の時点
+    en: Reference date of the list
+  description:
+    ja: "掲載ページに書かれた、一覧がいつの時点のものか"
+    en: "The date the list refers to, as written on the publication page"
+- name: source_url
+  title:
+    ja: 出典の URL
+    en: Source URL
+  description:
+    ja: "この行を取り出した Excel の URL"
+    en: "URL of the Excel file this row was taken from"

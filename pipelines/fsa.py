@@ -2,9 +2,11 @@
 
 - 免許・許可・登録等を受けている業者の一覧: 掲載ページから Excel をたどる。一覧ごとに列の数と名前が違うので、
   見出しから列を決め、共通の列にそろえる
+- 郵便局銀行代理業者の一覧: 上と同じ掲載ページにある、簡易郵便局ごとの Excel
 - 行政処分事例集: 1 つの Excel
 
 値は文字列のままにする。日付と数値への変換は dbt の stg で行う。個人の名前・所在地・電話番号は入れない。
+簡易郵便局の一覧では、個人の行の所在地が郵便局のものなので、所在地は残す。
 """
 
 import datetime
@@ -31,8 +33,14 @@ INTERVAL = 1
 
 Row = list[str]
 
-# 1 行が 1 業者の一覧ではないもの（郵便局ごとの一覧、英語だけの届出の一覧）
-SKIPPED_LISTS = {"郵便局銀行代理業者", "外国監査法人等"}
+# 1 行が 1 つの簡易郵便局の一覧。別の表にする
+POSTAL_LIST = "郵便局銀行代理業者"
+# 業者の一覧に入れないもの（簡易郵便局ごとの一覧、英語だけの届出の一覧）
+SKIPPED_LISTS = {POSTAL_LIST, "外国監査法人等"}
+POSTAL_COLUMNS = [
+    "所管", "許可番号", "許可年月日", "郵便局名", "銀行代理業者名", "法人番号",
+    "郵便番号", "本店等所在地", "代表等電話番号", "法人又は個人の別", "所属銀行名",
+]  # fmt: skip
 
 # 列の名前と、一覧の見出しの対応。先に当てはまった見出しの列を使う
 LICENSE_COLUMNS = {
@@ -122,13 +130,13 @@ def legal_entity_number(value: str) -> str:
     return found[0] if len(found) == 1 else ""
 
 
-def license_lists(page: str) -> Iterator[tuple[str, str, str]]:
-    """掲載ページから、一覧の名前・Excel の URL・いつ時点か、を読む。"""
+def license_lists(page: str, *, skipped: bool = False) -> Iterator[tuple[str, str, str]]:
+    """掲載ページから、一覧の名前・Excel の URL・いつ時点か、を読む。skipped なら業者の一覧に入れないものだけを返す。"""
     # 日付は先読みで読む。読み進めると、200 文字の中に始まる次のリンクを飛ばしてしまう
     for href, name, after in re.findall(r'<a\b[^>]*href="([^"]+\.xlsx)"[^>]*>(.*?)</a>(?=(.{0,200}))', page, re.DOTALL):
         plain = text(html.unescape(re.sub(r"<[^>]+>", "", name)))
         as_of = re.match(r"\s*\(([^()]*?)現在", text(html.unescape(re.sub(r"<[^>]+>", "", after))))
-        if plain not in SKIPPED_LISTS:
+        if (plain in SKIPPED_LISTS) == skipped:
             yield plain, urljoin(LICENSES_PAGE, href), as_of[1].replace(" ", "") if as_of else ""
 
 
@@ -172,6 +180,28 @@ def licenses(sheet: list[Row]) -> Iterator[dict]:
         }
 
 
+def postal_bank_agents(sheet: list[Row]) -> Iterator[dict]:
+    """郵便局銀行代理業者の一覧。個人の代理業者の行では、名前と電話番号を空にする。
+
+    郵便番号と所在地は、個人の行では簡易郵便局のもの、法人の行では法人の本店のもの。
+    """
+    start = next((i for i, row in enumerate(sheet) if [label(cell) for cell in row] == POSTAL_COLUMNS), None)
+    if start is None:
+        raise ValueError("見出しの行が見つからない")
+    authority = ""
+    for row in sheet[start + 1 :]:
+        value = dict(zip(POSTAL_COLUMNS, row, strict=True))
+        authority = re.sub(r"\s*【.*", "", value["所管"]) or authority
+        if not value["郵便局名"]:
+            continue
+        kind = value.pop("法人又は個人の別")
+        if kind not in ("法人", "個人"):
+            raise ValueError(f"法人か個人かを読み取れない行がある: {value['郵便局名']}")
+        person = kind == "個人"
+        hidden = dict.fromkeys(("銀行代理業者名", "代表等電話番号"), "") if person else {}
+        yield value | hidden | {"所管": authority, "法人番号": legal_entity_number(value["法人番号"]), "個人": person}
+
+
 def actions(sheet: list[Row]) -> Iterator[dict]:
     """行政処分事例集。見出しは 2 行で、最後の列の名前だけが 2 行目にある。"""
     start = next(i for i, row in enumerate(sheet) if label(row[0]) == "年度")
@@ -203,12 +233,18 @@ def fetch_licenses() -> Iterator[dict]:
             raise ValueError(f"{name} ({url}): {error}") from error
 
 
+def fetch_postal_bank_agents() -> Iterator[dict]:
+    lists = license_lists(download(LICENSES_PAGE).decode("utf-8"), skipped=True)
+    _, url, as_of = next(found for found in lists if found[0] == POSTAL_LIST)
+    yield from (row | {"時点": as_of, "取得元": url} for row in postal_bank_agents(read_sheets(download(url))[0]))
+
+
 def fetch_actions() -> Iterator[dict]:
     yield from (row | {"取得元": ACTIONS_URL} for row in actions(read_sheets(download(ACTIONS_URL))[0]))
 
 
 def fetch_all(folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
-    for name, read in {"licenses": fetch_licenses, "actions": fetch_actions}.items():
+    for name, read in {"licenses": fetch_licenses, "postal_bank_agents": fetch_postal_bank_agents, "actions": fetch_actions}.items():
         with replacing(folder / f"{name}.parquet") as path:
             pq.write_table(pa.Table.from_pylist(list(read())), path, compression="zstd")

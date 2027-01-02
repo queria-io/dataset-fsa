@@ -15,3 +15,11 @@ case
     else cast({{ presence(column) }} as date)
 end
 {%- endmacro %}
+
+{# 郵便番号を「123-4567」の形にそろえる。Excel が数値にした値は、先頭の 0 とハイフンが落ちている #}
+{% macro postal_code(column) -%}
+case
+    when regexp_full_match({{ column }}, '\d{5,7}') then regexp_replace(lpad({{ column }}, 7, '0'), '^(\d{3})', '\1-')
+    else regexp_replace({{ presence(column) }}, '^(\d{3})\D(\d{4})$', '\1-\2')
+end
+{%- endmacro %}
