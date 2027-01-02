@@ -43,8 +43,8 @@ columns:
     ja: 許可番号
     en: Permission number
   description:
-    ja: "郵政民営化のときに許可を受けたものとみなされた業者では NULL"
-    en: "NULL for agents deemed to have permission at the time of postal privatization"
+    ja: "郵政民営化のときに許可を受けたものとみなされた業者と、許可の要らない農業協同組合などでは NULL"
+    en: "NULL for agents deemed to have permission at the time of postal privatization, and for agricultural cooperatives and others that need no permission"
 - name: registration_date
   title:
     ja: 許可年月日

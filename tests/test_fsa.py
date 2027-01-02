@@ -58,6 +58,12 @@ def test_postal_bank_agents_hide_individuals():
     ]  # fmt: skip
 
 
+def test_postal_bank_agents_without_kind_stop():
+    row = ["北海道財務局", "-", "-", "A", "庁野太郎", "-", "059-0000", "北海道A町1", "0146-00-0000", "", "株式会社ゆうちょ銀行"]
+    with pytest.raises(ValueError, match="法人か個人か"):
+        list(fsa.postal_bank_agents([fsa.POSTAL_COLUMNS, row]))
+
+
 def test_licenses_without_header_stop():
     with pytest.raises(ValueError, match="見出し"):
         list(fsa.licenses([["名簿", "番号"], ["A", "1"]]))
